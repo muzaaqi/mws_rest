@@ -1,0 +1,139 @@
+import { Elysia, t } from 'elysia'
+import { authPlugin } from '@/utils/auth'
+import { ProductV1Model } from './model'
+import { ProductV1Service } from './service'
+
+export const productsV1 = new Elysia({ prefix: '/v1/products' })
+	.use(authPlugin)
+	.guard({
+		detail: {
+			tags: ['Products v1'],
+			security: [{ bearerAuth: [] }]
+		}
+	})
+	.get(
+		'/',
+		async ({ query, set }) => {
+			set.headers['cache-control'] = 'public, max-age=60'
+			const items = await ProductV1Service.getAll(query.limit ?? 10)
+
+			return items.map((p) => ({
+				id: p.id,
+				name: p.name,
+				price: p.price,
+				stock: p.stock
+			}))
+		},
+		{
+			query: ProductV1Model.query,
+			response: {
+				200: t.Array(ProductV1Model.itemResponse),
+				400: ProductV1Model.validationErrorResponse
+			}
+		}
+	)
+	.get(
+		'/:id',
+		async ({ params: { id }, status, set }) => {
+			const item = await ProductV1Service.getById(id)
+			if (!item) return status(404, { message: 'Produk tidak ditemukan' })
+
+			set.headers['cache-control'] = 'public, max-age=60'
+			return {
+				id: item.id,
+				name: item.name,
+				price: item.price,
+				stock: item.stock
+			}
+		},
+		{
+			params: ProductV1Model.params,
+			response: {
+				200: ProductV1Model.itemResponse,
+				400: ProductV1Model.validationErrorResponse,
+				404: ProductV1Model.errorResponse
+			}
+		}
+	)
+	.post(
+		'/',
+		async ({ body, status }) => {
+			const created = await ProductV1Service.create(body)
+			return status(201, {
+				id: created!.id,
+				name: created!.name,
+				price: created!.price,
+				stock: created!.stock
+			})
+		},
+		{
+			body: ProductV1Model.createBody,
+			response: {
+				201: ProductV1Model.itemResponse,
+				400: ProductV1Model.validationErrorResponse
+			}
+		}
+	)
+	.put(
+		'/:id',
+		async ({ params: { id }, body, status }) => {
+			const updated = await ProductV1Service.replace(id, body)
+			if (!updated) return status(404, { message: 'Produk tidak ditemukan' })
+
+			return {
+				id: updated.id,
+				name: updated.name,
+				price: updated.price,
+				stock: updated.stock
+			}
+		},
+		{
+			params: ProductV1Model.params,
+			body: ProductV1Model.updateBody,
+			response: {
+				200: ProductV1Model.itemResponse,
+				400: ProductV1Model.validationErrorResponse,
+				404: ProductV1Model.errorResponse
+			}
+		}
+	)
+	.patch(
+		'/:id',
+		async ({ params: { id }, body, status }) => {
+			const updated = await ProductV1Service.patch(id, body)
+			if (!updated) return status(404, { message: 'Produk tidak ditemukan' })
+
+			return {
+				id: updated.id,
+				name: updated.name,
+				price: updated.price,
+				stock: updated.stock
+			}
+		},
+		{
+			params: ProductV1Model.params,
+			body: ProductV1Model.patchBody,
+			response: {
+				200: ProductV1Model.itemResponse,
+				400: ProductV1Model.validationErrorResponse,
+				404: ProductV1Model.errorResponse
+			}
+		}
+	)
+	.delete(
+		'/:id',
+		async ({ params: { id }, status }) => {
+			const deleted = await ProductV1Service.remove(id)
+			if (!deleted) return status(404, { message: 'Produk tidak ditemukan' })
+
+			return { message: 'Produk berhasil dihapus' }
+		},
+		{
+			params: ProductV1Model.params,
+			response: {
+				200: ProductV1Model.deleteResponse,
+				400: ProductV1Model.validationErrorResponse,
+				404: ProductV1Model.errorResponse
+			}
+		}
+	)
