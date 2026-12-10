@@ -1,4 +1,4 @@
-import { Elysia } from 'elysia'
+import { Elysia, t } from 'elysia'
 import { openapi } from '@elysiajs/openapi'
 import { badApi } from '@/modules/bad-api'
 import { productsV1 } from '@/modules/products-v1'
@@ -15,7 +15,11 @@ const app = new Elysia()
 				},
 				tags: [
 					{
-						name: 'Bad API (Anti-Pattern)',
+						name: 'Health Check',
+						description: 'Endpoint pengecekan status server'
+					},
+					{
+						name: 'Bad API',
 						description: 'Contoh desain buruk: kata kerja di URL, method salah, tanpa validasi, selalu 200 OK'
 					},
 					{
@@ -55,10 +59,36 @@ const app = new Elysia()
 			})
 		}
 	})
-	.get('/', () => ({
-		service: 'Mobile Web Service - REST API Demo',
-		status: 'running'
-	}))
+	.get(
+		'/',
+		() => ({
+			service: 'Mobile Web Service - REST API Demo',
+			status: 'running'
+		}),
+		{
+			response: {
+				200: t.Object(
+					{
+						service: t.String(),
+						status: t.String()
+					},
+					{
+						examples: [
+							{
+								service: 'Mobile Web Service - REST API Demo',
+								status: 'running'
+							}
+						]
+					}
+				)
+			},
+			detail: {
+				tags: ['Health Check'],
+				summary: 'Cek status server',
+				description: 'Memastikan server API aktif dan siap menerima request.'
+			}
+		}
+	)
 	.use(badApi)
 	.use(productsV1)
 	.use(productsV2)

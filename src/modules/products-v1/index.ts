@@ -29,6 +29,11 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 			response: {
 				200: t.Array(ProductV1Model.itemResponse),
 				400: ProductV1Model.validationErrorResponse
+			},
+			detail: {
+				summary: 'Ambil daftar produk',
+				description:
+					'Mengambil seluruh data produk dengan batas limit tertentu. Menyertakan header Cache-Control (max-age=60) untuk menghemat kuota dan baterai perangkat mobile.'
 			}
 		}
 	)
@@ -52,6 +57,11 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 				200: ProductV1Model.itemResponse,
 				400: ProductV1Model.validationErrorResponse,
 				404: ProductV1Model.errorResponse
+			},
+			detail: {
+				summary: 'Ambil detail produk berdasarkan ID',
+				description:
+					'Mengambil satu resource produk berdasarkan parameter ID numerik. Mengembalikan 404 Not Found jika produk tidak ditemukan.'
 			}
 		}
 	)
@@ -71,6 +81,11 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 			response: {
 				201: ProductV1Model.itemResponse,
 				400: ProductV1Model.validationErrorResponse
+			},
+			detail: {
+				summary: 'Buat produk baru',
+				description:
+					'Menambahkan produk baru ke database setelah melewati validasi skema body dan mengembalikan HTTP status 201 Created beserta data yang tersimpan.'
 			}
 		}
 	)
@@ -94,6 +109,11 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 				200: ProductV1Model.itemResponse,
 				400: ProductV1Model.validationErrorResponse,
 				404: ProductV1Model.errorResponse
+			},
+			detail: {
+				summary: 'Ganti seluruh data produk (Full Update)',
+				description:
+					'Mengganti seluruh representasi resource produk yang sudah ada. Seluruh field wajib dikirim ulang dalam request body.'
 			}
 		}
 	)
@@ -117,6 +137,11 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 				200: ProductV1Model.itemResponse,
 				400: ProductV1Model.validationErrorResponse,
 				404: ProductV1Model.errorResponse
+			},
+			detail: {
+				summary: 'Perbarui sebagian field produk (Partial Update)',
+				description:
+					'Memperbarui sebagian field saja (misalnya hanya stok atau harga) tanpa mengirim ulang seluruh objek, sangat efisien untuk menghemat bandwidth mobile.'
 			}
 		}
 	)
@@ -134,6 +159,11 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 				200: ProductV1Model.deleteResponse,
 				400: ProductV1Model.validationErrorResponse,
 				404: ProductV1Model.errorResponse
+			},
+			detail: {
+				summary: 'Hapus produk berdasarkan ID',
+				description:
+					'Menghapus resource produk dari database secara permanen. Mengembalikan 200 OK jika berhasil atau 404 Not Found jika ID tidak ditemukan.'
 			}
 		}
 	)

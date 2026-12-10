@@ -35,6 +35,11 @@ export const productsV2 = new Elysia({ prefix: '/v2/products' })
 			response: {
 				200: t.Array(ProductV2Model.itemResponse),
 				400: ProductV2Model.validationErrorResponse
+			},
+			detail: {
+				summary: 'Ambil daftar produk (Skema v2)',
+				description:
+					'Versi baru yang mengelompokkan harga ke dalam objek pricing dan stok ke dalam availability (breaking change) tanpa merusak aplikasi mobile versi lama yang masih menggunakan v1.'
 			}
 		}
 	)
@@ -64,6 +69,11 @@ export const productsV2 = new Elysia({ prefix: '/v2/products' })
 				200: ProductV2Model.itemResponse,
 				400: ProductV2Model.validationErrorResponse,
 				404: ProductV2Model.errorResponse
+			},
+			detail: {
+				summary: 'Ambil detail produk berdasarkan ID (Skema v2)',
+				description:
+					'Mengambil detail satu produk dengan struktur objek bersarang (pricing dan availability) untuk klien aplikasi mobile versi terbaru.'
 			}
 		}
 	)
