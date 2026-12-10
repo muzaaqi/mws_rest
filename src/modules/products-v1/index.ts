@@ -40,7 +40,7 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 	.get(
 		'/:id',
 		async ({ params: { id }, status, set }) => {
-			const item = await ProductV1Service.getById(id)
+			const item = await ProductV1Service.getById(Number(id))
 			if (!item) return status(404, { message: 'Produk tidak ditemukan' })
 
 			set.headers['cache-control'] = 'public, max-age=60'
@@ -92,7 +92,7 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 	.put(
 		'/:id',
 		async ({ params: { id }, body, status }) => {
-			const updated = await ProductV1Service.replace(id, body)
+			const updated = await ProductV1Service.replace(Number(id), body)
 			if (!updated) return status(404, { message: 'Produk tidak ditemukan' })
 
 			return {
@@ -120,7 +120,7 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 	.patch(
 		'/:id',
 		async ({ params: { id }, body, status }) => {
-			const updated = await ProductV1Service.patch(id, body)
+			const updated = await ProductV1Service.patch(Number(id), body)
 			if (!updated) return status(404, { message: 'Produk tidak ditemukan' })
 
 			return {
@@ -148,7 +148,7 @@ export const productsV1 = new Elysia({ prefix: '/v1/products' })
 	.delete(
 		'/:id',
 		async ({ params: { id }, status }) => {
-			const deleted = await ProductV1Service.remove(id)
+			const deleted = await ProductV1Service.remove(Number(id))
 			if (!deleted) return status(404, { message: 'Produk tidak ditemukan' })
 
 			return { message: 'Produk berhasil dihapus' }

@@ -2,9 +2,10 @@ import { t } from 'elysia'
 
 export const ProductV2Model = {
 	params: t.Object({
-		id: t.Number({
+		id: t.String({
+			pattern: '^-?\\d{1,10}$',
 			error: 'Parameter id harus berupa angka',
-			examples: [1]
+			examples: ['1']
 		})
 	}),
 	query: t.Object({

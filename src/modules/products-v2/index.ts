@@ -46,7 +46,7 @@ export const productsV2 = new Elysia({ prefix: '/v2/products' })
 	.get(
 		'/:id',
 		async ({ params: { id }, status, set }) => {
-			const item = await ProductV2Service.getById(id)
+			const item = await ProductV2Service.getById(Number(id))
 			if (!item) return status(404, { message: 'Produk tidak ditemukan' })
 
 			set.headers['cache-control'] = 'public, max-age=60'
